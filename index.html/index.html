@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Cumpleaños Johys</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+overflow:hidden;
+}
+
+
+/* PORTADA */
+
+.confeti{
+position:fixed;
+width:10px;
+height:10px;
+top:-10px;
+animation:caer linear infinite;
+}
+
+.footer{
+width:100%;
+background:#e91e63;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:40px;
+font-size:14px;
+}
+
+@keyframes caer{
+0%{
+transform:translateY(-10vh) rotate(0deg);
+}
+100%{
+transform:translateY(100vh) rotate(360deg);
+}
+} 
+
+.portada{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+}
+
+.portada h1{
+font-size:55px;
+margin:0;
+}
+
+.portada p{
+font-size:22px;
+}
+
+.cake{
+font-size:80px;
+animation: bounce 1.5s infinite;
+}
+
+.btn{
+margin-top:30px;
+padding:15px 35px;
+border:none;
+background:white;
+color:#e91e63;
+font-size:18px;
+border-radius:30px;
+cursor:pointer;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+}
+
+/* SEGUNDA SECCION */
+
+.contenido{
+display:none;
+padding:60px 20px;
+display:flex;
+justify-content:center;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+max-width:700px;
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+text-align:center;
+animation: aparecer 1s;
+}
+
+.card h2{
+color:#e91e63;
+}
+
+/* COLLAGE */
+
+.collage{
+margin-top:30px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.foto{
+position:relative;
+cursor:pointer;
+}
+
+.foto img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.texto{
+display:none;
+width:100%;
+height:200px;
+background:#e91e63;
+color:white;
+border-radius:15px;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+box-sizing:border-box;
+font-size:18px;
+}
+
+/* ANIMACIONES */
+
+
+@keyframes bounce{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+@keyframes aparecer{
+from{opacity:0; transform:scale(0.7)}
+to{opacity:1; transform:scale(1)}
+}
+
+/* CORAZONES */
+
+.heart{
+position:fixed;
+font-size:20px;
+color:red;
+animation: subir 6s linear infinite;
+}
+
+@keyframes subir{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+
+<div class="portada" id="portada">
+
+<div class="cake">🎂</div>
+
+<h1>Feliz Cumpleaños Johys</h1>
+
+<p>Para la mejor amiga del mundo 💖</p>
+
+<button class="btn" onclick="abrir()">Abrir sorpresa 🎁</button>
+
+</div>
+
+<!-- CONTENIDO -->
+
+<div class="contenido" id="contenido">
+
+<div class="card">
+
+<h2>FELIZ CUMPLEAÑOS MI MOR ✨</h2>
+
+<p>
+Hoy celebramos lo increíble que eres.  
+Gracias por cada risa, cada aventura y cada momento juntas.
+Nuestra amistad es uno de los regalos más bonitos que tengo, haz 
+formado tanto tiempo en mi vida que el simple hecho de saber que es un año
+mas a tu lado me llena de felicidad, hemos pasado por muchas cosas, risas, llantos
+borracheras, caidas, y aun asi aqui seguimos gracias por aun seguir aqui
+no se que seria de mi sin ti, te amo como no tienes idea 💖
+</p>
+
+<p>
+Espero que este nuevo año esté lleno de felicidad, sueños cumplidos  
+y muchos momentos hermosos, que puedas hacer lo que te haga feliz que 
+te aferres tanto a la vida y que sepas que siempre estare ahi para recordarte
+lo muy amada que eres por nosotros, alaia y yo estamos felices de tenerte con 
+nosotras en cada momento, nos haces muy feliz.
+</p>
+
+<h3>Cada imagen guarda un mensaje, haz click</h3>
+
+<div class="collage">
+
+<div class="foto" onclick="cambiar(this)">
+<img src="joh1.jpeg">
+<div class="texto">✨Gracias por ser mi compañera de aventuras, loviuu mor✨</div>
+</div>
+
+<div class="foto" onclick="cambiar(this)">
+<img src="joh2.jpg">
+<div class="texto">✨Prometo estar siempre, siempre para ti como tu lo estas para mi✨</div>
+</div>
+
+<div class="foto" onclick="cambiar(this)">
+<img src="joh3.jpeg">
+<div class="texto">✨Gracias por haber llegado a mi vida y haberte quedado✨</div>
+</div>
+
+<div class="foto" onclick="cambiar(this)">
+<img src="joh4.jpg">
+<div class="texto">✨Te amo 3000✨</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* abrir sorpresa */
+
+function abrir(){
+    for(let i=0;i<40;i++){
+
+let confeti=document.createElement("div");
+confeti.classList.add("confeti");
+
+confeti.style.left=Math.random()*100+"vw";
+confeti.style.animationDuration=(Math.random()*3+2)+"s";
+confeti.style.background="hsl("+Math.random()*360+",100%,50%)";
+
+document.body.appendChild(confeti);
+
+}
+
+document.getElementById("portada").style.display="none";
+document.getElementById("contenido").style.display="flex";
+document.body.style.overflow="auto";
+}
+
+/* cambiar foto por texto */
+
+function cambiar(element){
+
+let img=element.querySelector("img");
+let texto=element.querySelector(".texto");
+
+if(img.style.display==="none"){
+img.style.display="block";
+texto.style.display="none";
+}else{
+img.style.display="none";
+texto.style.display="flex";
+}
+
+}
+
+/* corazones */
+
+for(let i=0;i<30;i++){
+
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+}
+
+</script>
+<div class="footer">
+Hecho por Evelyn para Johys • 16 / 03 / 2026 • Feliz Cumpleaños 
+</div>
+</body>
+</html>
